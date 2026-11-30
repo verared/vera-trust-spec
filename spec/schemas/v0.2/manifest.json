@@ -1,0 +1,24 @@
+{
+  "format": "ltp-schema-bundle",
+  "version": "0.2",
+  "status": "draft-opt-in-proposal",
+  "scope": "temporal sidecar profile only; v0.1 bundle (schemas/v0.1) is frozen and unchanged",
+  "digestRule": "base64url(SHA256(UTF8(RFC8785-JCS(parsedSchema)))), without padding",
+  "schemas": [
+    {
+      "file": "temporal-sidecar.schema.json",
+      "id": "urn:ltp:schemas:0.2:temporal-sidecar",
+      "digest": "khrZSS9O68Tdj_x9nWMELgQNV_XtYwqQrS9JUrtrAlk"
+    },
+    {
+      "file": "temporal-verification-result.schema.json",
+      "id": "urn:ltp:schemas:0.2:temporal-verification-result",
+      "digest": "8-BiDlJCaFA6MA0lON5u2oLurQYTfK1wbn4XinNfy8g"
+    },
+    {
+      "file": "temporal-commitment.schema.json",
+      "id": "urn:ltp:schemas:0.2:temporal-commitment",
+      "digest": "nDPHts1FixZAXDCgFAu45Odx1ca0vB_hmsj9tX2wY7U"
+    }
+  ]
+}

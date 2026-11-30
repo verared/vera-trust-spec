@@ -1,0 +1,44 @@
+{
+ "format": "ltp-temporal-commitments-register",
+ "version": "0.2",
+ "status": "draft-opt-in-proposal",
+ "note": "Separate commitments register for the temporal sidecar. sidecarDigest = base64url(SHA256(UTF8(JCS(sidecar)))). Status mirrors the last verification verdict; unverified entries are retained, never deleted.",
+ "entries": [
+  {
+   "typ": "ltp-temporal-commitment",
+   "version": "0.2",
+   "commitmentId": "OaEeosuXNUc6O0yorKiwU3QID4tggNkFpzCqH9xqHW4",
+   "sidecarDigest": "xNRLaChhki8qts74soCkfS_P-KQJr25fJkBpIEZ6bzM",
+   "anchorNonce": "tdF1Dy7GzkRoCsO5d9zq5yuOIfMLK1aPvL9sj3vPsGc",
+   "bindingProfile": "gst-v2-jcs-sha256/1",
+   "witnessProfile": "gusroughtime-001",
+   "witnessKeyId": "did:apw:witness.example#key-1",
+   "status": "sealed",
+   "recordedAt": "2026-11-30T16:05:00Z"
+  },
+  {
+   "typ": "ltp-temporal-commitment",
+   "version": "0.2",
+   "commitmentId": "XH62dWQT8d0G_V83T54Q7ZAaYtMd4suf5QJixkZWxx8",
+   "sidecarDigest": "J1jShY436ZpcX2v__WjA8emqEnXvXncFOE-W7nL5y3k",
+   "anchorNonce": "huitNhJSSd1x1tra28a8GIemJnv6q8kYuG_E8agjWZ0",
+   "bindingProfile": "gst-v2-jcs-sha256/1",
+   "witnessProfile": "gusroughtime-001",
+   "witnessKeyId": "did:apw:witness.example#key-1",
+   "status": "anchored",
+   "recordedAt": "2026-11-30T16:06:00Z"
+  },
+  {
+   "typ": "ltp-temporal-commitment",
+   "version": "0.2",
+   "commitmentId": "vWIShfliwPk_VX_MmCAvCm-4utL9JcJS-rtfHZ10C6A",
+   "sidecarDigest": "rSgJ0VqrZLAxbt959mp8DM_L9GoL65XU2mSXFHrspic",
+   "anchorNonce": "T3rT5ZHkjd8raiTvOCocW8OoTjMNL_0qECdI66Ua4JQ",
+   "bindingProfile": "gst-v2-jcs-sha256/1",
+   "witnessProfile": "gusroughtime-001",
+   "witnessKeyId": "did:apw:witness.example#key-1",
+   "status": "unverified",
+   "recordedAt": "2026-11-30T16:07:00Z"
+  }
+ ]
+}
