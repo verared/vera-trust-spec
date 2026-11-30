@@ -1,0 +1,29 @@
+{
+ "id": "tv-03-binding-profile-unsupported",
+ "description": "Negative (fail-closed): bindingProfile gst-v2-jcs-sha256/2 is not the pinned const. Schema rejects (schemaValid=false) and the runtime must return unverified, never downgrade.",
+ "sidecar": {
+  "typ": "ltp-temporal-sidecar",
+  "version": "0.2",
+  "bindingProfile": "gst-v2-jcs-sha256/2",
+  "witnessProfile": "gusroughtime-001",
+  "subject": "did:apw:vector.example",
+  "artifactHash": "sha256:942264eef898203a042f573cc6bdc9d6673bd07d234cae3be07a94bad5d124c2",
+  "gstReceiptDigest": "XcuJMTMxRxTsb4KGMW6MdcKOVH7ASPJ8ej6DTCbxXNw",
+  "anchorNonce": "eAgsEzZzyYQS1hib18bY3ljDx-QzgPQ1BN9jQ-XUTtQ",
+  "policyRequire": "sealed",
+  "issuedAt": "2026-11-30T16:00:00Z"
+ },
+ "context": {
+  "anchorProof": null,
+  "evaluationTimeUtc": "2031-03-08T09:30:00Z"
+ },
+ "expected": {
+  "schemaValid": false,
+  "verdict": "unverified",
+  "accepted": false,
+  "code": "BINDING_PROFILE_UNSUPPORTED",
+  "overallTrusted": false,
+  "clockState": "UNKNOWN",
+  "source": null
+ }
+}

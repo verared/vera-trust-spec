@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ltp:schemas:0.2:temporal-verification-result",
+  "$comment": "CC BY 4.0. Temporal profile v0.2 draft (opt-in); fail-closed result with strict unverified/sealed/anchored separation.",
+  "$defs": {
+    "code": {"enum": ["OK", "MISSING_ISSUER_POLICY", "UNAUTHORIZED_ISSUER", "KEY_NOT_AUTHORIZED", "TEMPORAL_FIELD_MISMATCH", "ENVELOPE_TOO_LARGE", "INVALID_SIGNATURE", "ML_DSA_UNAVAILABLE", "BINDING_PROFILE_UNSUPPORTED", "WITNESS_PROFILE_UNSUPPORTED", "ANCHOR_REQUIRED", "ANCHOR_INVALID", "NONCE_MISMATCH", "ROOT_EXPIRED", "ROOT_REVOKED", "TABLE_DIGEST_MISMATCH", "TABLE_EXTRAPOLATED"]},
+    "instant": {
+      "type": "object", "additionalProperties": false,
+      "required": ["seconds", "nanos"],
+      "properties": {
+        "seconds": {"type": "string", "pattern": "^[0-9]{1,19}$"},
+        "nanos": {"type": "integer", "minimum": 0, "maximum": 999999999}
+      }
+    }
+  },
+  "type": "object", "additionalProperties": false,
+  "required": ["typ", "version", "verdict", "accepted", "code", "reason", "overallTrusted", "clockState", "source"],
+  "properties": {
+    "typ": {"const": "ltp-temporal-verification-result"},
+    "version": {"const": "0.2"},
+    "verdict": {"enum": ["unverified", "sealed", "anchored"]},
+    "accepted": {"type": "boolean"},
+    "code": {"$ref": "#/$defs/code"},
+    "reason": {"type": "string", "minLength": 1},
+    "overallTrusted": {"type": "boolean"},
+    "clockState": {"enum": ["UNKNOWN", "VERIFIED"]},
+    "source": {"anyOf": [{"const": "witness-window"}, {"type": "null"}]},
+    "window": {
+      "anyOf": [
+        {"type": "object", "additionalProperties": false, "required": ["lower", "upper"],
+         "properties": {"lower": {"$ref": "#/$defs/instant"}, "upper": {"$ref": "#/$defs/instant"}}},
+        {"type": "null"}
+      ]
+    }
+  },
+  "allOf": [
+    {"if": {"properties": {"verdict": {"const": "unverified"}}}, "then": {"properties": {"accepted": {"const": false}, "overallTrusted": {"const": false}, "clockState": {"const": "UNKNOWN"}, "source": {"type": "null"}, "window": {"type": "null"}}}},
+    {"if": {"properties": {"verdict": {"const": "sealed"}}}, "then": {"properties": {"overallTrusted": {"const": false}, "clockState": {"const": "UNKNOWN"}, "source": {"type": "null"}}}},
+    {"if": {"properties": {"verdict": {"const": "anchored"}}}, "then": {"properties": {"accepted": {"const": true}, "code": {"const": "OK"}, "overallTrusted": {"const": true}, "clockState": {"const": "VERIFIED"}, "source": {"const": "witness-window"}}}},
+    {"if": {"properties": {"accepted": {"const": true}}}, "then": {"properties": {"verdict": {"enum": ["sealed", "anchored"]}, "overallTrusted": {"type": "boolean"}}}},
+    {"if": {"properties": {"accepted": {"const": false}}}, "then": {"properties": {"verdict": {"enum": ["unverified", "sealed"]}}}}
+  ]
+}

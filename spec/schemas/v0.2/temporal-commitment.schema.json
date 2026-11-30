@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ltp:schemas:0.2:temporal-commitment",
+  "$comment": "CC BY 4.0. Temporal profile v0.2 draft (opt-in); one entry of the separate temporal commitments register.",
+  "$defs": {
+    "digest": {"type": "string", "pattern": "^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$"},
+    "timestamp": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\\.[0-9]{1,9})?Z$"}
+  },
+  "type": "object", "additionalProperties": false,
+  "required": ["typ", "version", "commitmentId", "sidecarDigest", "anchorNonce", "bindingProfile", "witnessProfile", "witnessKeyId", "status", "recordedAt"],
+  "properties": {
+    "typ": {"const": "ltp-temporal-commitment"},
+    "version": {"const": "0.2"},
+    "commitmentId": {"$ref": "#/$defs/digest"},
+    "sidecarDigest": {"$ref": "#/$defs/digest"},
+    "anchorNonce": {"$ref": "#/$defs/digest"},
+    "bindingProfile": {"const": "gst-v2-jcs-sha256/1"},
+    "witnessProfile": {"const": "gusroughtime-001"},
+    "witnessKeyId": {"type": "string", "minLength": 1, "maxLength": 261},
+    "status": {"enum": ["unverified", "sealed", "anchored"]},
+    "recordedAt": {"$ref": "#/$defs/timestamp"}
+  }
+}

@@ -1,0 +1,35 @@
+{
+ "id": "tv-06-table-extrapolated",
+ "description": "Negative: evaluationTimeUtc is past the pinned TCJ table horizon (+1 ns past inclusive nanos-zero horizon). TABLE_EXTRAPOLATED; no smear, no invented labels for UTC gaps.",
+ "sidecar": {
+  "typ": "ltp-temporal-sidecar",
+  "version": "0.2",
+  "bindingProfile": "gst-v2-jcs-sha256/1",
+  "witnessProfile": "gusroughtime-001",
+  "subject": "did:apw:vector.example",
+  "artifactHash": "sha256:ba539f9875d065f966194a36f94935a16f44bae76f74dc01bc049653471a0f62",
+  "gstReceiptDigest": "GHdIfCp-8i3GWTfihDn65dEDQWheFz5l0hkKoMCOYfU",
+  "anchorNonce": "kg5l54VeatA6cwIYF-bAWcZ3mHoT8uwUFho2THrquis",
+  "policyRequire": "anchored",
+  "issuedAt": "2026-11-30T16:00:00Z"
+ },
+ "context": {
+  "anchorProof": {
+   "type": "gusroughtime-001",
+   "midpoint_rfc3339": "2031-03-08T09:30:00Z",
+   "radius_s": 30,
+   "nonce": "kg5l54VeatA6cwIYF-bAWcZ3mHoT8uwUFho2THrquis",
+   "pubkey_b64": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+  },
+  "evaluationTimeUtc": "2031-03-09T00:00:00Z"
+ },
+ "expected": {
+  "schemaValid": true,
+  "verdict": "unverified",
+  "accepted": false,
+  "code": "TABLE_EXTRAPOLATED",
+  "overallTrusted": false,
+  "clockState": "UNKNOWN",
+  "source": null
+ }
+}

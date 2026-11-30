@@ -1,0 +1,35 @@
+{
+ "id": "tv-05-nonce-mismatch",
+ "description": "Negative (fail-closed): witness receipt nonce does not equal SHA-256(JCS(complete GST)). Verdict unverified, NONCE_MISMATCH, accepted=false even though signatures are valid.",
+ "sidecar": {
+  "typ": "ltp-temporal-sidecar",
+  "version": "0.2",
+  "bindingProfile": "gst-v2-jcs-sha256/1",
+  "witnessProfile": "gusroughtime-001",
+  "subject": "did:apw:vector.example",
+  "artifactHash": "sha256:7de90f93a3ebfdad665dc127f96a8b6e07c2f5867686efa83aa8816c586ba2df",
+  "gstReceiptDigest": "eagiQp5BDTX0qXxEYTRPvqfN9iCu8EHIVkH0_tFeoYc",
+  "anchorNonce": "T3rT5ZHkjd8raiTvOCocW8OoTjMNL_0qECdI66Ua4JQ",
+  "policyRequire": "anchored",
+  "issuedAt": "2026-11-30T16:00:00Z"
+ },
+ "context": {
+  "anchorProof": {
+   "type": "gusroughtime-001",
+   "midpoint_rfc3339": "2031-03-08T09:30:00Z",
+   "radius_s": 30,
+   "nonce": "Fx6Dqo93MtR-0m3hxGop-iOdgoqM80xIT_phBTz_uZM",
+   "pubkey_b64": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+  },
+  "evaluationTimeUtc": "2031-03-08T09:30:00Z"
+ },
+ "expected": {
+  "schemaValid": true,
+  "verdict": "unverified",
+  "accepted": false,
+  "code": "NONCE_MISMATCH",
+  "overallTrusted": false,
+  "clockState": "UNKNOWN",
+  "source": null
+ }
+}

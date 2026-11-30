@@ -1,0 +1,45 @@
+{
+ "id": "tv-02-anchored",
+ "description": "Positive: policyRequire=anchored with a gusroughtime-001 witness receipt whose signed nonce equals the sidecar anchorNonce. Verdict anchored; accepted, overallTrusted true, clockState VERIFIED, source witness-window. Upper bound of existence only.",
+ "sidecar": {
+  "typ": "ltp-temporal-sidecar",
+  "version": "0.2",
+  "bindingProfile": "gst-v2-jcs-sha256/1",
+  "witnessProfile": "gusroughtime-001",
+  "subject": "did:apw:vector.example",
+  "artifactHash": "sha256:8b629ca447d2e5722e0a1dd4a1e43ad0336a889bf91030049cde733e0f8a3a4d",
+  "gstReceiptDigest": "nMJPNwzsVbAvLErEoSwMSHbk3PouFvx2Pj2eh4jnyX8",
+  "anchorNonce": "huitNhJSSd1x1tra28a8GIemJnv6q8kYuG_E8agjWZ0",
+  "policyRequire": "anchored",
+  "issuedAt": "2026-11-30T16:00:00Z"
+ },
+ "context": {
+  "anchorProof": {
+   "type": "gusroughtime-001",
+   "midpoint_rfc3339": "2031-03-08T09:30:00Z",
+   "radius_s": 30,
+   "nonce": "huitNhJSSd1x1tra28a8GIemJnv6q8kYuG_E8agjWZ0",
+   "pubkey_b64": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+  },
+  "evaluationTimeUtc": "2031-03-08T09:30:00Z"
+ },
+ "expected": {
+  "schemaValid": true,
+  "verdict": "anchored",
+  "accepted": true,
+  "code": "OK",
+  "overallTrusted": true,
+  "clockState": "VERIFIED",
+  "source": "witness-window",
+  "window": {
+   "lower": {
+    "seconds": "1941062400",
+    "nanos": 0
+   },
+   "upper": {
+    "seconds": "1941062460",
+    "nanos": 0
+   }
+  }
+ }
+}

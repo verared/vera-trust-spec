@@ -1,0 +1,29 @@
+{
+ "id": "tv-01-sealed",
+ "description": "Positive: valid sidecar, policyRequire=sealed, no anchor proof. Signatures and internal temporal coherence OK. Verdict sealed; accepted but overallTrusted stays false and clockState UNKNOWN.",
+ "sidecar": {
+  "typ": "ltp-temporal-sidecar",
+  "version": "0.2",
+  "bindingProfile": "gst-v2-jcs-sha256/1",
+  "witnessProfile": "gusroughtime-001",
+  "subject": "did:apw:vector.example",
+  "artifactHash": "sha256:b7fa6800bb63800d609def49aa8de2a426ddb8afbad741c08043400a20241c2e",
+  "gstReceiptDigest": "kP5XmuN6Ms9IM3K3VGA2XkRdJ0VlFTRV7s7WcVz7y8U",
+  "anchorNonce": "tdF1Dy7GzkRoCsO5d9zq5yuOIfMLK1aPvL9sj3vPsGc",
+  "policyRequire": "sealed",
+  "issuedAt": "2026-11-30T16:00:00Z"
+ },
+ "context": {
+  "anchorProof": null,
+  "evaluationTimeUtc": "2031-03-08T09:30:00Z"
+ },
+ "expected": {
+  "schemaValid": true,
+  "verdict": "sealed",
+  "accepted": true,
+  "code": "OK",
+  "overallTrusted": false,
+  "clockState": "UNKNOWN",
+  "source": null
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "id": "tv-04-anchor-required",
+ "description": "Negative: policyRequire=anchored but anchorProof=null. Receipt is sealed, but acceptance requires the anchor (ANCHOR_REQUIRED); no silent downgrade to sealed-accepted.",
+ "sidecar": {
+  "typ": "ltp-temporal-sidecar",
+  "version": "0.2",
+  "bindingProfile": "gst-v2-jcs-sha256/1",
+  "witnessProfile": "gusroughtime-001",
+  "subject": "did:apw:vector.example",
+  "artifactHash": "sha256:f26c08805046ae6f7532c04e0c676f5cd0ec85ef53e2076979c06149ee49313c",
+  "gstReceiptDigest": "i7dkN4qRE2erCT04y2mQ6InbmGrN1qv5Hpvx8z_lN-U",
+  "anchorNonce": "1CJk1v39Jk53UQSZHiWiQHcx1GG8IPl0PISdYPV2row",
+  "policyRequire": "anchored",
+  "issuedAt": "2026-11-30T16:00:00Z"
+ },
+ "context": {
+  "anchorProof": null,
+  "evaluationTimeUtc": "2031-03-08T09:30:00Z"
+ },
+ "expected": {
+  "schemaValid": true,
+  "verdict": "sealed",
+  "accepted": false,
+  "code": "ANCHOR_REQUIRED",
+  "overallTrusted": false,
+  "clockState": "UNKNOWN",
+  "source": null
+ }
+}

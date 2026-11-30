@@ -1,0 +1,37 @@
+{
+ "format": "ltp-temporal-vectors",
+ "version": "0.2",
+ "status": "draft-opt-in-proposal",
+ "scope": "temporal sidecar profile only; vectors/ltp v0.1/v0.2/v0.3 corpora are frozen and unchanged",
+ "digestRule": "base64url(SHA256(UTF8(RFC8785-JCS(parsedVector)))), without padding",
+ "fixtures": [
+  {
+   "file": "tv-01-sealed.json",
+   "digest": "afk0U5ClvU50vVu_QwZXmWfWAlzgVPJ_oKqRyL2RoAA"
+  },
+  {
+   "file": "tv-02-anchored.json",
+   "digest": "I_scFucqhC-lDzr7DhdmDd6-U7flBHriNIsKxyYD1VI"
+  },
+  {
+   "file": "tv-03-binding-profile-unsupported.json",
+   "digest": "kyMmhG5q2Sg8xZ60nf5ts1iO32bpen-Z9qQXrMktVog"
+  },
+  {
+   "file": "tv-04-anchor-required.json",
+   "digest": "cAIu0skEUXFWeykMcojwOxwGNevfRM9Gto04l4WjT8A"
+  },
+  {
+   "file": "tv-05-nonce-mismatch.json",
+   "digest": "NPN7g_Xph65X_Rb86WgdNmas7dnl3AGivogNwiF6G1c"
+  },
+  {
+   "file": "tv-06-table-extrapolated.json",
+   "digest": "9ADwAbt3DHr0Akb0XP6jG_yBq30Q-e6cLlk06locKXg"
+  },
+  {
+   "file": "commitments.json",
+   "digest": "MiQ2jQjd_4zKZxOfLsGz__ucPtXGqX918lnc8ls9_WI"
+  }
+ ]
+}
