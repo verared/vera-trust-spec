@@ -25,6 +25,32 @@
 
 ## Shipped / frozen normative baseline
 
+### v0.2 temporal extension — merged draft; reference packages published
+
+- [x] PR #5 (`24a67c2`) merged the separate
+  [opt-in temporal profile](./spec/LTP-TEMPORAL-PROFILE-v0.2-DRAFT.md),
+  schemas and deterministic sealed/anchored/negative vectors. Its status remains
+  **DRAFT**; merger does not grant normative approval or close S4/S6/G5.
+- [x] Public npm queries on 2026-12-01 verified exact `0.2.0` versions and integrity
+  metadata for all nine reference ecosystem packages: gerarion-time, net, apw,
+  local-trust, reputation, trust-layer, cloud-images, identity-atproto and cli.
+  Package publication belongs to their implementation repositories; the
+  specification baseline stays `v0.1.0-draft.1`.
+- [x] Temporal evidence is external to signed artifacts. DNS TXT `anchoredSeq`
+  and GTS witness anchoring are independent; sealed receipts do not establish
+  trusted absolute time or renew expiry, TTLs or signing-key windows.
+- [ ] External review using the [base threat model](./docs/THREAT-MODEL.md),
+  independent producers/verifiers and operational key/replay policies.
+
+### v0.3 design horizon
+
+- [ ] Draft an optional SLH-DSA (FIPS 205) profile with explicit size/resource
+  bounds and fail-closed negotiation; keep frozen v0.1 and v0.2 profiles intact.
+- [ ] Specify independently operated k-of-n Roughtime witnesses, TCJ window
+  intersection, rotation/revocation and bounded live transport before implementation.
+- [ ] Require independent security and interoperability evidence before any
+  algorithm, quorum or production-readiness promotion. Design work is not approval.
+
 [`v0.1.0-draft.1`](https://github.com/verared/vera-trust-spec/releases/tag/v0.1.0-draft.1) points to `7787966`. The [approval record](./spec/LTP-APPROVAL-RECORD.md) binds 18 file-byte SHA-256 hashes; [`verify-spec.mjs`](./scripts/verify-spec.mjs) parses 96 JSON files and checks five RFC 8785 JCS digests: schemas, original/previous/current corpora, and numeric extension. The accepted G1 digest is `wNQ9gG2BPs8JO1wPsiPgoz265juDT-TCjuGMbTzSYXA`. A digest identifies an artifact; five matching digests do not mean that five gates were approved.
 
 The [canonical reading guide](./README.md#canonical-reading-guide) leads to the [foundational architecture](./spec/LTP-STACK-ARCHITECTURE.md), frozen contracts, [Starter Kit](./spec/STARTER-KIT.md) and [errata](./spec/ERRATA.md). Historical link exceptions are explicit so navigation fixes do not rewrite the frozen prose, vectors or schemas.
