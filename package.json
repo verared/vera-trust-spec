@@ -1,6 +1,6 @@
 {
   "name": "@verared/spec",
-  "version": "0.1.0-draft.1",
+  "version": "0.2.0",
   "description": "Normative specifications, JSON schemas, and cryptographic test vectors for the Vera Trust Stack (APW, Local Trust Protocol, SVRI, HSVR).",
   "private": true,
   "type": "module",
@@ -28,6 +28,8 @@
     "test": "npm --prefix spec test",
     "audit": "npm --prefix spec run audit",
     "audit:core": "npm --prefix spec run audit:core",
-    "audit:ab": "npm --prefix spec run audit:ab"
+    "audit:ab": "npm --prefix spec run audit:ab",
+    "verify:v2": "node scripts/verify-v2-vectors.mjs",
+    "pack:check": "node scripts/pack-release.mjs"
   }
 }
