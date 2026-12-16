@@ -1,0 +1,124 @@
+{
+  "id": "IERS-C-2026.1",
+  "digest": "sha256:a6187258a85863e259a45f363d98ac5071f007ba4c0b61a1f331bb0b0f562f5b",
+  "validUntilUnixSeconds": "1809129600",
+  "smearPolicy": "reject",
+  "entries": [
+    {
+      "fromUnixSeconds": "-378691200",
+      "taiMinusUtcSeconds": 10
+    },
+    {
+      "fromUnixSeconds": "63072000",
+      "taiMinusUtcSeconds": 10
+    },
+    {
+      "fromUnixSeconds": "78796800",
+      "taiMinusUtcSeconds": 11
+    },
+    {
+      "fromUnixSeconds": "94694400",
+      "taiMinusUtcSeconds": 12
+    },
+    {
+      "fromUnixSeconds": "126230400",
+      "taiMinusUtcSeconds": 13
+    },
+    {
+      "fromUnixSeconds": "157766400",
+      "taiMinusUtcSeconds": 14
+    },
+    {
+      "fromUnixSeconds": "189302400",
+      "taiMinusUtcSeconds": 15
+    },
+    {
+      "fromUnixSeconds": "220924800",
+      "taiMinusUtcSeconds": 16
+    },
+    {
+      "fromUnixSeconds": "252460800",
+      "taiMinusUtcSeconds": 17
+    },
+    {
+      "fromUnixSeconds": "283996800",
+      "taiMinusUtcSeconds": 18
+    },
+    {
+      "fromUnixSeconds": "315532800",
+      "taiMinusUtcSeconds": 19
+    },
+    {
+      "fromUnixSeconds": "362793600",
+      "taiMinusUtcSeconds": 20
+    },
+    {
+      "fromUnixSeconds": "394329600",
+      "taiMinusUtcSeconds": 21
+    },
+    {
+      "fromUnixSeconds": "425865600",
+      "taiMinusUtcSeconds": 22
+    },
+    {
+      "fromUnixSeconds": "489024000",
+      "taiMinusUtcSeconds": 23
+    },
+    {
+      "fromUnixSeconds": "567993600",
+      "taiMinusUtcSeconds": 24
+    },
+    {
+      "fromUnixSeconds": "631152000",
+      "taiMinusUtcSeconds": 25
+    },
+    {
+      "fromUnixSeconds": "662688000",
+      "taiMinusUtcSeconds": 26
+    },
+    {
+      "fromUnixSeconds": "709948800",
+      "taiMinusUtcSeconds": 27
+    },
+    {
+      "fromUnixSeconds": "741484800",
+      "taiMinusUtcSeconds": 28
+    },
+    {
+      "fromUnixSeconds": "773020800",
+      "taiMinusUtcSeconds": 29
+    },
+    {
+      "fromUnixSeconds": "820454400",
+      "taiMinusUtcSeconds": 30
+    },
+    {
+      "fromUnixSeconds": "867715200",
+      "taiMinusUtcSeconds": 31
+    },
+    {
+      "fromUnixSeconds": "915148800",
+      "taiMinusUtcSeconds": 32
+    },
+    {
+      "fromUnixSeconds": "1136073600",
+      "taiMinusUtcSeconds": 33
+    },
+    {
+      "fromUnixSeconds": "1230768000",
+      "taiMinusUtcSeconds": 34
+    },
+    {
+      "fromUnixSeconds": "1341100800",
+      "taiMinusUtcSeconds": 35
+    },
+    {
+      "fromUnixSeconds": "1435708800",
+      "taiMinusUtcSeconds": 36
+    },
+    {
+      "fromUnixSeconds": "1483228800",
+      "taiMinusUtcSeconds": 37
+    }
+  ]
+}
