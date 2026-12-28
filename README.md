@@ -1,10 +1,10 @@
 # Vera Trust Spec (`@verared/spec`)
 
-Normative specifications, versioned JSON schemas, and cryptographic test vectors for the **Vera Trust Stack** — published under **Creative Commons Attribution 4.0 International (`CC-BY-4.0`)**.
+Normative specifications, versioned JSON schemas, and cryptographic test vectors for the **Vera Trust Stack** — published under **dual licensing**: normative prose under **Creative Commons Attribution 4.0 International (`CC-BY-4.0`)** and machine-readable artifacts (schemas, vectors, trust roots) dedicated to the public domain under **`CC0-1.0`**.
 
 - **Author:** Gerardo Loyola
-- **License:** [CC BY 4.0](./LICENSE) (reimplementation, translation, and commercial use are permitted with attribution; no registration or certification is required)
-- **Package:** `@verared/spec` (`0.1.0-draft.1`, draft snapshot — not yet an S4/S6 final normative release)
+- **License:** [CC BY 4.0](./LICENSE) for normative prose (`spec/**/*.md`, `docs/**`); [CC0 1.0](./LICENSE) public-domain dedication for machine-readable artifacts (`spec/schemas/**`, `spec/vectors/**`, `spec/roots/**`). Reimplementation, translation, and commercial use are permitted; no registration or certification is required.
+- **Package:** `@verared/spec` (`0.2.1`, draft snapshot — not yet an S4/S6 final normative release)
 - **Roadmap:** [Standardization and adoption milestones](./ROADMAP.md)
 - **Vision:** [Portable identity, evidence and independent verification](./VISION.md)
 
@@ -19,7 +19,7 @@ The three `geroiloyola/portaless*` repositories are listed only as a non-normati
 
 | Repository | License | Responsibility |
 |---|---|---|
-| [`verared/vera-trust-spec`](https://github.com/verared/vera-trust-spec) | CC BY 4.0 | Specification, schemas, and test vectors |
+| [`verared/vera-trust-spec`](https://github.com/verared/vera-trust-spec) | CC BY 4.0 (prose) / CC0-1.0 (schemas, vectors, roots) | Specification, schemas, and test vectors |
 | [`verared/vera-trust-stack`](https://github.com/verared/vera-trust-stack) | Apache-2.0 | TypeScript reference implementation |
 | [`geroiloyola/portaless-plugin-sdk`](https://github.com/geroiloyola/portaless-plugin-sdk) | MIT | Public contract for plugin authors |
 | [`geroiloyola/portaless-templates`](https://github.com/geroiloyola/portaless-templates) | CC0-1.0 | Reusable templates |
@@ -75,6 +75,7 @@ The verbatim, byte-identical normative snapshot lives under [`spec/`](./spec/) s
 | [`spec/STARTER-KIT.md`](./spec/STARTER-KIT.md) | Language-agnostic implementer starter kit |
 | [`spec/schemas/v0.1/`](./spec/schemas/v0.1/) | Versioned JSON Schemas and JCS manifest (`2-OWDPkYHe3A_DYyUbSsE5t1jFRyNxNM6DnVml-Tp7w`) |
 | [`spec/vectors/`](./spec/vectors/) | Immutable APW v1.3, SVRI v1.0, and Local Trust (`v0.1`, `v0.2`, `v0.3`, `reputation/v0.1`) test corpora |
+| [`spec/roots/`](./spec/roots/) | Declarative trust-root registry (`verared-trust-roots/v1`, CC0-1.0; no key material until the owner key ceremony) |
 | [`spec/tools/`](./spec/tools/) | Standalone authoring and cross-check tools (isolated lockfile in `spec/package-lock.json`) |
 | [`scripts/verify-spec.mjs`](./scripts/verify-spec.mjs) | Zero-dependency Node 24 cryptographic integrity verifier run in CI |
 
@@ -82,7 +83,7 @@ The verbatim, byte-identical normative snapshot lives under [`spec/`](./spec/) s
 
 ## Verification
 
-Run the zero-dependency integrity verifier (checks all 18/18 SHA-256 file hashes, all JSON schemas/vectors, RFC 8785 JCS bundle/corpus digests, Markdown links, runtime-code boundary, and CC BY 4.0 license metadata):
+Run the zero-dependency integrity verifier (checks all 18/18 SHA-256 file hashes, all JSON schemas/vectors/roots, RFC 8785 JCS bundle/corpus digests, Markdown links, runtime-code boundary, and dual CC-BY-4.0/CC0-1.0 license metadata):
 
 ```bash
 node scripts/verify-spec.mjs

@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:verared:schemas:0.2:iers-tcj-bundle",
+  "$comment": "CC0-1.0. Signed IERS TAI-UTC table bundle (iers-tcj-bundle/v1) for the temporal profile v0.2. Hybrid ed25519+ml-dsa-65 signature is mandatory; single-primitive bundles are non-conforming.",
+  "$defs": {
+    "hexSha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "utcTimestamp": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\\.[0-9]{1,9})?Z$"},
+    "unixSecondsString": {"type": "string", "pattern": "^-?[0-9]+$"},
+    "base64url": {"type": "string", "pattern": "^[A-Za-z0-9_-]+$"},
+    "leapEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fromUnixSeconds", "taiMinusUtcSeconds"],
+      "properties": {
+        "fromUnixSeconds": {"$ref": "#/$defs/unixSecondsString"},
+        "taiMinusUtcSeconds": {"type": "integer", "minimum": 0}
+      }
+    },
+    "hybridSignature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["alg", "keyId", "ed25519", "mlDsa65"],
+      "properties": {
+        "alg": {"const": "ed25519+ml-dsa-65"},
+        "keyId": {"type": "string", "minLength": 1, "maxLength": 261},
+        "ed25519": {"$ref": "#/$defs/base64url", "description": "base64url of the 64-byte Ed25519 signature over the JCS preimage"},
+        "mlDsa65": {"$ref": "#/$defs/base64url", "description": "base64url of the 3309-byte ML-DSA-65 signature over the same JCS preimage"}
+      }
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "tableId", "sequence", "publishedAt", "validUntilUnixSeconds", "entries", "digestSha256", "signatures"],
+  "properties": {
+    "schema": {"const": "iers-tcj-bundle/v1"},
+    "tableId": {"type": "string", "pattern": "^IERS-C-[0-9]{4}\\.[0-9]+$", "examples": ["IERS-C-2026.1"]},
+    "sequence": {"type": "integer", "minimum": 1},
+    "publishedAt": {"$ref": "#/$defs/utcTimestamp"},
+    "validUntilUnixSeconds": {"$ref": "#/$defs/unixSecondsString"},
+    "entries": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/leapEntry"}
+    },
+    "digestSha256": {"$ref": "#/$defs/hexSha256", "description": "lowercase hex SHA-256 over the UTF-8 RFC 8785 (JCS) serialization of the bundle preimage {schema, tableId, sequence, publishedAt, validUntilUnixSeconds, entries}"},
+    "signatures": {"$ref": "#/$defs/hybridSignature"}
+  }
+}

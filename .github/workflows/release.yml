@@ -1,0 +1,62 @@
+name: Release
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag to package and attach assets to (e.g. v0.2.1)'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    name: Gate (a) + pack + attach release assets
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Zero-dependency verification (spec, links, release artifacts)
+        run: |
+          node scripts/verify-spec.mjs
+          node --test scripts/verify-markdown-links.test.mjs
+          node scripts/verify-release-artifacts.mjs
+
+      - name: Gate (a) + pack release (tag must equal package.json version)
+        run: node scripts/pack-release.mjs
+        env:
+          GITHUB_REF_NAME: ${{ env.TAG }}
+
+      - name: Attach tarball and SHA256SUMS to the release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VERSION="$(node -p "JSON.parse(require('fs').readFileSync('package.json','utf8')).version")"
+          gh release upload "$TAG" \
+            "dist-release/verared-spec-${VERSION}.tgz" \
+            "dist-release/SHA256SUMS" \
+            --repo "${{ github.repository }}" --clobber
+
+      - name: Verify both assets exist on the release (fail-closed)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VERSION="$(node -p "JSON.parse(require('fs').readFileSync('package.json','utf8')).version")"
+          ASSETS="$(gh release view "$TAG" --repo "${{ github.repository }}" --json assets --jq '.assets[].name')"
+          echo "$ASSETS"
+          echo "$ASSETS" | grep -qx "verared-spec-${VERSION}.tgz" || { echo "MISSING asset: verared-spec-${VERSION}.tgz"; exit 1; }
+          echo "$ASSETS" | grep -qx "SHA256SUMS" || { echo "MISSING asset: SHA256SUMS"; exit 1; }
+          echo "Both release assets present on $TAG"

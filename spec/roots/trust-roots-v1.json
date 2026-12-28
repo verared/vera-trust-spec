@@ -1,0 +1,32 @@
+{
+  "schema": "verared-trust-roots/v1",
+  "version": "0.2.1",
+  "license": "CC0-1.0",
+  "statement": "Declarative bootstrap registry of trust roots for Vera Trust spec and IERS/TCJ bundles. This file contains NO key material of any kind: no private keys, no seeds, and no public keys presented as production keys. Public keys are recorded here only after the owner key ceremony; until then every root is 'bootstrap-pending-ceremony' and conforming verifiers MUST fail closed.",
+  "policy": {
+    "default": "fail-closed",
+    "unknownRoot": "reject",
+    "pendingCeremony": "reject",
+    "algorithmDowngrade": "reject",
+    "hybridSignatureRequired": true,
+    "requiredAlgorithms": ["ed25519", "ml-dsa-65"],
+    "epochRollback": "reject",
+    "rotationRequiresNextKeyCommitment": true,
+    "notes": "A verifier MUST reject any bundle signed by a root whose status is not 'active', any bundle that omits one of the required algorithms, any epoch regression, and any rotation not pre-committed via nextKeyCommitment. Absence of evidence is never evidence of trust."
+  },
+  "roots": [
+    {
+      "rootId": "VERARED-SPEC-ROOT",
+      "purpose": "spec-and-iers-bundles",
+      "algorithms": ["ed25519", "ml-dsa-65"],
+      "status": "bootstrap-pending-ceremony",
+      "epoch": 0,
+      "nextKeyCommitment": null,
+      "publicKeys": [],
+      "keyCeremony": {
+        "status": "pending",
+        "note": "No public or private key material exists in this registry yet. ed25519 and ml-dsa-65 public keys will be appended here only after the owner key ceremony is executed and minuted; private keys never leave the owner's custody and are never committed to any repository."
+      }
+    }
+  ]
+}
