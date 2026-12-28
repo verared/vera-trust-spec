@@ -97,6 +97,7 @@ if (!existsSync(approvalRecordPath)) {
     const jsonFiles = [
       ...walkFiles(resolve(specRoot, 'schemas'), (_, name) => name.endsWith('.json')),
       ...walkFiles(resolve(specRoot, 'vectors'), (_, name) => name.endsWith('.json')),
+      ...(existsSync(resolve(specRoot, 'roots')) ? walkFiles(resolve(specRoot, 'roots'), (_, name) => name.endsWith('.json')) : []),
     ];
     let jsonOk = 0;
     for (const jf of jsonFiles) {
@@ -167,17 +168,18 @@ for (const cf of codeFiles) {
 }
 console.log(`[verify-spec] Code files scanned for Portaless imports: ${codeFiles.length} OK`);
 
-// 4. Verify CC-BY-4.0 license metadata and LICENSE file
+// 4. Verify dual CC-BY-4.0/CC0-1.0 license metadata and LICENSE file
+const DUAL_LICENSE = '(CC-BY-4.0 AND CC0-1.0)';
 const rootPkg = JSON.parse(readFileSync(resolve(repoRoot, 'package.json'), 'utf8'));
 if (rootPkg.name !== '@verared/spec') {
   fail(`Expected root package.json name "@verared/spec", got "${rootPkg.name}"`);
 }
-if (rootPkg.license !== 'CC-BY-4.0') {
-  fail(`Expected root package.json license "CC-BY-4.0", got "${rootPkg.license}"`);
+if (rootPkg.license !== DUAL_LICENSE) {
+  fail(`Expected root package.json license "${DUAL_LICENSE}", got "${rootPkg.license}"`);
 }
 const specPkg = JSON.parse(readFileSync(resolve(specRoot, 'package.json'), 'utf8'));
-if (specPkg.license !== 'CC-BY-4.0') {
-  fail(`Expected spec/package.json license "CC-BY-4.0", got "${specPkg.license}"`);
+if (specPkg.license !== DUAL_LICENSE) {
+  fail(`Expected spec/package.json license "${DUAL_LICENSE}", got "${specPkg.license}"`);
 }
 const licensePath = resolve(repoRoot, 'LICENSE');
 if (!existsSync(licensePath)) {
@@ -187,8 +189,11 @@ if (!existsSync(licensePath)) {
   if (!licenseText.includes('Attribution 4.0 International')) {
     fail('Root LICENSE does not contain Creative Commons Attribution 4.0 International text');
   }
+  if (!licenseText.includes('CC0 1.0 Universal')) {
+    fail('Root LICENSE does not contain the CC0 1.0 Universal dedication for machine-readable artifacts');
+  }
 }
-console.log('[verify-spec] License CC-BY-4.0 & LICENSE file: OK');
+console.log('[verify-spec] Dual license CC-BY-4.0/CC0-1.0 & LICENSE file: OK');
 
 if (failures.length > 0) {
   console.error(`\n[verify-spec] FAILED (${failures.length} issue(s)):`);

@@ -21,6 +21,7 @@ jobs:
         run: |
           node scripts/verify-spec.mjs
           node --test scripts/verify-markdown-links.test.mjs
+          node scripts/verify-release-artifacts.mjs
 
       - name: Install standalone spec cross-check dependencies
         run: npm ci --prefix spec --ignore-scripts --no-audit --no-fund

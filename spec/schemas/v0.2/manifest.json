@@ -2,7 +2,7 @@
   "format": "ltp-schema-bundle",
   "version": "0.2",
   "status": "draft-opt-in-proposal",
-  "scope": "temporal sidecar profile only; v0.1 bundle (schemas/v0.1) is frozen and unchanged",
+  "scope": "temporal sidecar profile and signed IERS TCJ bundle; v0.1 bundle (schemas/v0.1) is frozen and unchanged",
   "digestRule": "base64url(SHA256(UTF8(RFC8785-JCS(parsedSchema)))), without padding",
   "schemas": [
     {
@@ -19,6 +19,11 @@
       "file": "temporal-commitment.schema.json",
       "id": "urn:ltp:schemas:0.2:temporal-commitment",
       "digest": "nDPHts1FixZAXDCgFAu45Odx1ca0vB_hmsj9tX2wY7U"
+    },
+    {
+      "file": "iers-tcj-bundle.schema.json",
+      "id": "urn:verared:schemas:0.2:iers-tcj-bundle",
+      "digest": "oCj5jMN7spJNdrD-YCo7uA2PMLFhyWIBBO4CTXmfwpk"
     }
   ]
 }

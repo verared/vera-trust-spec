@@ -1,0 +1,136 @@
+{
+  "suite": "verared-negative-guards",
+  "version": "0.2.1",
+  "vectorSet": "negative-guards-v2.1",
+  "license": "CC0-1.0",
+  "keyMaterial": "ALL key material in this file is PUBLIC TEST-ONLY placeholder data (base64url of zero bytes, same convention as the temporal v0.2 vectors). No private keys, no seeds, and no production identifiers are included anywhere in this file.",
+  "vectors": [
+    {
+      "id": "neg-witness-pqc-downgrade",
+      "category": "witness-envelope",
+      "expectedValid": false,
+      "expectedError": "pqc_downgrade_rejected",
+      "description": "Negative (fail-closed): the verifier has an ML-DSA-65 key pinned for the witness, but the witness envelope carries only an Ed25519 signature. A conforming verifier MUST reject the envelope as a PQC downgrade even though the Ed25519 signature alone is cryptographically valid.",
+      "input": {
+        "envelopeType": "verared-witness-envelope/v1",
+        "verifierPolicy": {
+          "pinnedKeys": [
+            {"keyId": "verared-test-witness-2026", "alg": "ml-dsa-65", "publicKey": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"}
+          ],
+          "requireHybrid": true
+        },
+        "envelope": {
+          "witnessId": "verared-test-witness-2026",
+          "subject": "did:apw:vector.example",
+          "artifactHash": "sha256:7de90f93a3ebfdad665dc127f96a8b6e07c2f5867686efa83aa8816c586ba2df",
+          "signatures": [
+            {"alg": "ed25519", "keyId": "verared-test-witness-2026", "signature": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"}
+          ]
+        }
+      }
+    },
+    {
+      "id": "neg-kel-single-primitive",
+      "category": "did-key-events",
+      "expectedValid": false,
+      "expectedError": "hybrid_signature_incomplete",
+      "description": "Negative (fail-closed): a did_key_events (KEL) event whose hybrid key bundle is signed by a single primitive only — the ml-dsa-65 half of the hybrid signature is missing (equivalently: the proof-of-possession of the new key is absent). A conforming verifier MUST reject the event; a single-primitive signature never satisfies a hybrid bundle.",
+      "input": {
+        "eventType": "did_key_events/v1",
+        "kel": {
+          "did": "did:key:vector-example",
+          "sequence": 3,
+          "event": {
+            "op": "rotate",
+            "newKeys": [
+              {"keyId": "verared-test-kel-2026", "alg": "ed25519+ml-dsa-65", "ed25519PublicKey": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA", "mlDsa65PublicKey": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"}
+            ]
+          },
+          "bundle": {
+            "alg": "ed25519+ml-dsa-65",
+            "keyId": "verared-test-kel-2026",
+            "signatures": {
+              "ed25519": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "neg-rfc6962-leaf-prefix",
+      "category": "merkle-inclusion-proof",
+      "expectedValid": false,
+      "expectedError": "invalid_merkle_leaf_domain",
+      "description": "Negative (fail-closed): an RFC 6962 Merkle inclusion proof where the leaf hash was computed without the 0x00 leaf prefix, or where the internal-node prefix 0x01 was injected as if it were a leaf (second-preimage domain-separation attack). A conforming verifier MUST recompute the leaf hash as SHA-256(0x00 || leaf) and reject any proof whose leaf domain byte is not exactly 0x00.",
+      "input": {
+        "proofType": "rfc6962-merkle-inclusion/v1",
+        "treeHead": {
+          "treeSize": 8,
+          "rootHash": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        "leaf": {
+          "leafIndex": 3,
+          "leafData": "verared-test-leaf",
+          "leafHashDomainByte": "01",
+          "note": "leafHashDomainByte '01' is the internal-node prefix injected as a leaf; the correct leaf domain byte is '00'. The audit path below is well-formed, so only the domain byte makes this proof invalid."
+        },
+        "auditPath": [
+          "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        ]
+      }
+    },
+    {
+      "id": "neg-plugin-key-did-mismatch",
+      "category": "plugin-envelope",
+      "expectedValid": false,
+      "expectedError": "key_did_mismatch",
+      "description": "Negative (fail-closed): a portaless-plugin-signature/v2 envelope whose publisherDid (did:key) does not match the ed25519PublicKey byte-for-byte (the did:key fingerprint encodes different key bytes than the ones presented in the envelope). A conforming verifier MUST derive the did:key from the presented public key and reject on any mismatch, fail-closed.",
+      "input": {
+        "envelopeType": "portaless-plugin-signature/v2",
+        "envelope": {
+          "publisherDid": "did:key:z6MkvectorExampleMismatchAAA",
+          "ed25519PublicKey": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "pluginId": "verared-test-plugin",
+          "artifactHash": "sha256:7de90f93a3ebfdad665dc127f96a8b6e07c2f5867686efa83aa8816c586ba2df",
+          "signature": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        "note": "The did:key multicoded fingerprint decodes to key bytes different from ed25519PublicKey; byte-for-byte equality is required."
+      }
+    },
+    {
+      "id": "neg-rfc9421-cross-label-skew",
+      "category": "web-bot-auth",
+      "expectedValid": false,
+      "expectedError": "rfc9421_label_parameter_mismatch",
+      "description": "Negative (fail-closed): an RFC 9421 (Web Bot Auth) request carrying two signature labels — sig1 Ed25519 and sig2 ML-DSA-65 — whose covered parameters diverge between labels (different created, expires, or nonce values, i.e. contradictory preimages). A conforming verifier MUST require identical covered parameters across all labels of the same request and reject any cross-label skew.",
+      "input": {
+        "requestType": "rfc9421-web-bot-auth/v1",
+        "method": "GET",
+        "path": "/verared-test-resource",
+        "signatures": [
+          {
+            "label": "sig1",
+            "alg": "ed25519",
+            "keyId": "verared-test-rfc9421-2026",
+            "created": "1735689600",
+            "expires": "1735693200",
+            "nonce": "AAAAAA",
+            "signature": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+          },
+          {
+            "label": "sig2",
+            "alg": "ml-dsa-65",
+            "keyId": "verared-test-rfc9421-2026",
+            "created": "1735689601",
+            "expires": "1735693200",
+            "nonce": "AAAAAB",
+            "signature": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+          }
+        ],
+        "note": "sig1.created (1735689600) != sig2.created (1735689601) and sig1.nonce != sig2.nonce: contradictory preimages across labels of the same request."
+      }
+    }
+  ]
+}

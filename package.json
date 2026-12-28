@@ -1,10 +1,10 @@
 {
   "name": "@verared/spec",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Normative specifications, JSON schemas, and cryptographic test vectors for the Vera Trust Stack (APW, Local Trust Protocol, SVRI, HSVR).",
   "private": true,
   "type": "module",
-  "license": "CC-BY-4.0",
+  "license": "(CC-BY-4.0 AND CC0-1.0)",
   "author": "Gerardo Loyola",
   "repository": {
     "type": "git",
@@ -25,6 +25,7 @@
   ],
   "scripts": {
     "verify": "node scripts/verify-spec.mjs",
+    "verify:release-artifacts": "node scripts/verify-release-artifacts.mjs",
     "test": "npm --prefix spec test",
     "audit": "npm --prefix spec run audit",
     "audit:core": "npm --prefix spec run audit:core",
